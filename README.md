@@ -1,7 +1,7 @@
-# Document validation: v1, the Specification pattern
+# Tenant-configurable document validation
 
-A validation component for a multi-tenant document platform. In this version each rule is a
-specification, and a tenant's policy is a boolean expression built from them with `and()`, `or()` and
+A validation component for a multi-tenant document platform, built on the Specification pattern. Each rule
+is a specification, and a tenant's policy is a boolean expression built from them with `and()`, `or()` and
 `not()`. For example: "small, no secrets, and invoices need a number while everything else needs an author".
 
 ## Run
@@ -62,10 +62,10 @@ during validation.
 - An unknown tenant throws. `AnyDocument` accepts everything on purpose. A policy set again for the same
   tenant replaces the old one. Blank document, tenant and field ids are refused.
 
-## How this differs from the reference
+## Why specifications and not a list of rules
 
-The reference has one `ValidationRule::validate(): ValidationResult` and one composite, `AllOf`, so a
-tenant's rules are always "all of these". This version adds `or`, `not` and if/then, which lets a single
-tenant hold different requirements for different kinds of documents. The cost is that every rule must also
+The simplest design is one `ValidationRule::validate(): ValidationResult` and a list of rules per tenant,
+which always means "all of these". Specifications add `or`, `not` and if/then, which lets a single tenant
+hold different requirements for different kinds of documents. The cost is that every rule must also
 describe itself, and the failure wording of `or` and `not` needs its own design. A rule returns plain
 reasons (`list<string>`), and the result object is only created at the edge, in the validator.

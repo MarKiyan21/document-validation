@@ -1,6 +1,6 @@
 {
-    "name": "candidate/document-validation-specification",
-    "description": "Tenant-configurable document validation, built on the Specification pattern (study variant).",
+    "name": "markiyan21/document-validation",
+    "description": "Tenant-configurable document validation, built on the Specification pattern.",
     "type": "library",
     "license": "proprietary",
     "require": {
